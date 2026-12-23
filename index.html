@@ -58,7 +58,7 @@ fetch('https://api.github.com/repos/manhaji-app/manhaji/releases?per_page=100&cb
   if(a){
     document.getElementById('meta').textContent=a.name+' — '+(a.size/1048576).toFixed(1)+' ميجا';
     document.getElementById('dl').href=a.browser_download_url;
-    document.getElementById('thisv').textContent='هذه النسخة: '+Number(a.download_count).toLocaleString('ar-EG');
+    document.getElementById('thisv').textContent='هذه النسخة '+Number(a.download_count).toLocaleString('ar-EG')+' تنزيل';
   }
   document.getElementById('n').textContent=Number(total).toLocaleString('ar-EG');
   if(latest.tag_name){
