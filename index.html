@@ -38,7 +38,7 @@ small{color:#7b858f}
 </div>
 </div>
 <script>
-fetch('https://api.github.com/repos/manhaji-app/manhaji/releases/latest',{cache:'no-store'})
+fetch('https://api.github.com/repos/manhaji-app/manhaji/releases/latest?cb='+Date.now(),{cache:'no-store'})
 .then(function(r){return r.json()}).then(function(d){
   var a=(d.assets||[]).filter(function(x){return /\.apk$/.test(x.name)})[0]||(d.assets||[])[0];
   var n=document.getElementById('n');
