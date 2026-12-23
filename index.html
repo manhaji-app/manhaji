@@ -16,6 +16,7 @@ a.btn .m{display:block;font-size:13px;font-weight:400;opacity:.92;margin-top:5px
 .card{background:#fff;border-radius:14px;padding:18px;margin-top:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .count{font-size:34px;font-weight:800;color:#0a7d33;line-height:1.2}
 .lbl{color:#5b6570;font-size:14px}
+.thisv{color:#5b6570;font-size:13px;margin-top:6px}
 ul{padding-inline-start:18px;margin:8px 0 0;line-height:1.9;font-size:15px}
 small{color:#7b858f}
 .old{display:block;text-align:center;color:#7b858f;font-size:13px;margin-top:16px;text-decoration:none}
@@ -30,6 +31,7 @@ small{color:#7b858f}
 <div class="card">
 <div class="lbl">عدد التنزيلات</div>
 <div class="count" id="n">&hellip;</div>
+<div class="thisv" id="thisv"></div>
 <small id="when"></small>
 </div>
 <div class="card">
@@ -43,17 +45,25 @@ small{color:#7b858f}
 <a class="old" href="https://github.com/manhaji-app/manhaji/releases">النسخ القديمة</a>
 </div>
 <script>
-fetch('https://api.github.com/repos/manhaji-app/manhaji/releases/latest?cb='+Date.now(),{cache:'no-store'})
-.then(function(r){return r.json()}).then(function(d){
-  var a=(d.assets||[]).filter(function(x){return /\.apk$/.test(x.name)})[0]||(d.assets||[])[0];
+fetch('https://api.github.com/repos/manhaji-app/manhaji/releases?per_page=100&cb='+Date.now(),{cache:'no-store'})
+.then(function(r){return r.json()}).then(function(list){
+  if(!Array.isArray(list)||!list.length){throw new Error('no releases');}
+  var total=0, latest=null;
+  list.forEach(function(rel){
+    (rel.assets||[]).forEach(function(a){ if(/\.apk$/.test(a.name)){ total+=Number(a.download_count)||0; } });
+  });
+  for(var i=0;i<list.length;i++){ if(!list[i].draft && !list[i].prerelease){ latest=list[i]; break; } }
+  latest=latest||list[0];
+  var a=(latest.assets||[]).filter(function(x){return /\.apk$/.test(x.name)})[0]||(latest.assets||[])[0];
   if(a){
     document.getElementById('meta').textContent=a.name+' — '+(a.size/1048576).toFixed(1)+' ميجا';
     document.getElementById('dl').href=a.browser_download_url;
-    document.getElementById('n').textContent=Number(a.download_count).toLocaleString('ar-EG');
+    document.getElementById('thisv').textContent='هذه النسخة: '+Number(a.download_count).toLocaleString('ar-EG');
   }
-  if(d.tag_name){
-    var dt=d.published_at?new Date(d.published_at).toLocaleDateString('ar-EG'):'';
-    document.getElementById('ver').textContent='الإصدار '+d.tag_name+(dt?' — '+dt:'');
+  document.getElementById('n').textContent=Number(total).toLocaleString('ar-EG');
+  if(latest.tag_name){
+    var dt=latest.published_at?new Date(latest.published_at).toLocaleDateString('ar-EG'):'';
+    document.getElementById('ver').textContent='الإصدار '+latest.tag_name+(dt?' — '+dt:'');
     if(dt){document.getElementById('when').textContent='آخر تحديث '+dt;}
   }
 }).catch(function(){document.getElementById('n').textContent='—'});
