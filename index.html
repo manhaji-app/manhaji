@@ -63,7 +63,7 @@ fetch('https://api.github.com/repos/manhaji-app/manhaji/releases?per_page=100&cb
   document.getElementById('n').textContent=Number(total).toLocaleString('ar-EG');
   if(latest.tag_name){
     var dt=latest.published_at?new Date(latest.published_at).toLocaleDateString('ar-EG'):'';
-    document.getElementById('ver').textContent='الإصدار '+latest.tag_name+(dt?' — '+dt:'');
+    document.getElementById('ver').textContent='الزر بيحمّل أحدث نسخة: '+latest.tag_name+(dt?' — '+dt:'');
     if(dt){document.getElementById('when').textContent='آخر تحديث '+dt;}
   }
 }).catch(function(){document.getElementById('n').textContent='—'});
