@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منهجي — تحميل التطبيق</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#f4f6f8;color:#111}
+.wrap{max-width:520px;margin:0 auto;padding:26px 18px}
+h1{font-size:26px;margin:0 0 6px}
+p.sub{color:#5b6570;margin:0 0 22px;font-size:15px}
+a.btn{display:block;text-align:center;background:#0a7d33;color:#fff;text-decoration:none;padding:16px;border-radius:14px;font-size:18px;font-weight:700}
+a.btn span{display:block;font-size:13px;font-weight:400;opacity:.92;margin-top:5px}
+.card{background:#fff;border-radius:14px;padding:18px;margin-top:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.count{font-size:34px;font-weight:800;color:#0a7d33;line-height:1.2}
+.lbl{color:#5b6570;font-size:14px}
+ul{padding-inline-start:18px;margin:8px 0 0;line-height:1.9;font-size:15px}
+small{color:#7b858f}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>منهجي</h1>
+<p class="sub">تطبيق امتحانات المنهج السوداني — يعمل بدون إنترنت</p>
+<a class="btn" id="dl" href="https://github.com/manhaji-app/manhaji/releases/latest">تحميل التطبيق<span>manhaji-124.apk — 46.7 ميجا</span></a>
+<div class="card">
+<div class="lbl">عدد التنزيلات</div>
+<div class="count" id="n">&hellip;</div>
+<small id="when"></small>
+</div>
+<div class="card">
+<div class="lbl">كيف تركّبه</div>
+<ul>
+<li>اضغط زر التحميل وانتظر الملف ينزل</li>
+<li>افتح الملف، واسمح بالتثبيت من مصادر غير معروفة</li>
+<li>التطبيق ما بستخدم إنترنت ولا صلاحيات اتصال</li>
+</ul>
+</div>
+</div>
+<script>
+fetch('https://api.github.com/repos/manhaji-app/manhaji/releases/latest',{cache:'no-store'})
+.then(function(r){return r.json()}).then(function(d){
+  var a=(d.assets||[]).filter(function(x){return /\.apk$/.test(x.name)})[0]||(d.assets||[])[0];
+  var n=document.getElementById('n');
+  if(a){n.textContent=Number(a.download_count).toLocaleString('ar-EG');document.getElementById('dl').href=a.browser_download_url;}
+  if(d.published_at){document.getElementById('when').textContent='آخر تحديث '+new Date(d.published_at).toLocaleDateString('ar-EG');}
+}).catch(function(){document.getElementById('n').textContent='—'});
+</script>
+</body>
+</html>
