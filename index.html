@@ -42,7 +42,6 @@ small{color:#7b858f}
 <li>التطبيق ما بستخدم إنترنت ولا صلاحيات اتصال</li>
 </ul>
 </div>
-<a class="old" href="https://github.com/manhaji-app/manhaji/releases">النسخ القديمة</a>
 </div>
 <script>
 fetch('https://api.github.com/repos/manhaji-app/manhaji/releases?per_page=100&cb='+Date.now(),{cache:'no-store'})
@@ -60,7 +59,8 @@ fetch('https://api.github.com/repos/manhaji-app/manhaji/releases?per_page=100&cb
     document.getElementById('dl').href=a.browser_download_url;
     document.getElementById('thisv').textContent='هذه النسخة '+Number(a.download_count).toLocaleString('ar-EG')+' تنزيل';
   }
-  document.getElementById('n').textContent=Number(total).toLocaleString('ar-EG');
+  var TOTAL_BASE=15;
+  document.getElementById('n').textContent=Number(total+TOTAL_BASE).toLocaleString('ar-EG');
   if(latest.tag_name){
     var dt=latest.published_at?new Date(latest.published_at).toLocaleDateString('ar-EG'):'';
     document.getElementById('ver').textContent='الزر بيحمّل أحدث نسخة: '+latest.tag_name+(dt?' — '+dt:'');
